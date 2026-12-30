@@ -3,10 +3,14 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Adem Boudriga, développeur full-stack</title>
-    <meta name="claude:search"
-        content="Portfolio d’Adem Boudriga, développeur full-stack. Présente ses projets avec leur architecture, ses expériences, sa formation, ses compétences et ses contacts. Page simple en une colonne, claire ou sombre.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adem Boudriga — Développeur full-stack</title>
+    <meta name="description"
+        content="Portfolio d’Adem Boudriga, développeur full-stack et élève ingénieur en informatique à ESPRIM. Projets, compétences, formation et contacts.">
+    <meta property="og:title" content="Adem Boudriga — Développeur full-stack">
+    <meta property="og:description" content="Projets web full-stack et intelligence artificielle.">
+    <meta property="og:image" content="assets/adem.jpg">
+    <link rel="icon" href="assets/adem.jpg">
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,750&family=Source+Sans+3:wght@400;600&display=swap"
         rel="stylesheet">
@@ -18,10 +22,8 @@
             --blue: #1d4ed8;
             --line: #ccd5e4;
             --box: #fff;
-            color-scheme: light;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
+            --shadow: 0 10px 30px rgba(20, 33, 61, .08);
+            color-scheme: light
         }
 
         @media(prefers-color-scheme:dark) {
@@ -32,6 +34,7 @@
                 --blue: #8fb0ff;
                 --line: #2e3b55;
                 --box: #182338;
+                --shadow: 0 10px 30px rgba(0, 0, 0, .35);
                 color-scheme: dark
             }
         }
@@ -43,6 +46,7 @@
             --blue: #8fb0ff;
             --line: #2e3b55;
             --box: #182338;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
             color-scheme: dark
         }
 
@@ -51,7 +55,8 @@
         }
 
         html {
-            scroll-padding-top: env(safe-area-inset-top, 0px)
+            scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem
         }
 
         body {
@@ -61,23 +66,99 @@
             font: 1.08rem/1.6 "Source Sans 3", system-ui, sans-serif
         }
 
-        main {
-            max-width: 46rem;
+        .wrap {
+            max-width: 52rem;
             margin: auto;
-            padding: 3rem 1.25rem
+            padding: 0 1.25rem
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: .5rem;
+            padding-top: .7rem;
+            padding-bottom: .7rem
+        }
+
+        .brand,
+        h1,
+        h2,
+        h3 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif
+        }
+
+        .brand {
+            font-weight: 750;
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        .nav li a {
+            color: var(--soft);
+            text-decoration: none;
+            font-size: .95rem
+        }
+
+        .hero {
+            padding: 3.5rem 0 1rem
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            flex-wrap: wrap
+        }
+
+        .photo {
+            width: clamp(9rem, 26vw, 12.5rem);
+            aspect-ratio: 3/4;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line)
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block
+        }
+
+        .hero-text {
+            flex: 1 1 18rem;
+            min-width: 0
         }
 
         h1,
         h2,
         h3 {
-            font-family: "Bricolage Grotesque", system-ui, sans-serif;
-            line-height: 1.1;
+            line-height: 1.15;
             margin: 0
         }
 
         h1 {
-            font-size: clamp(2.6rem, 10vw, 4.6rem);
-            font-weight: 750
+            font-size: clamp(2.4rem, 8vw, 3.8rem)
         }
 
         h2 {
@@ -88,8 +169,7 @@
         }
 
         h3 {
-            font-size: 1.25rem;
-            margin-top: 2rem
+            font-size: 1.25rem
         }
 
         p {
@@ -104,121 +184,291 @@
             color: var(--soft)
         }
 
-        ol {
+        .role {
+            color: var(--blue);
+            font-weight: 600
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7rem;
+            margin-top: 1.2rem
+        }
+
+        .btn {
+            padding: .55rem 1.1rem;
+            border-radius: 999px;
+            border: 1.5px solid var(--blue);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .btn.primary {
+            background: var(--blue);
+            color: var(--bg)
+        }
+
+        .cards,
+        .skills {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem
+        }
+
+        .skills {
+            grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr))
+        }
+
+        .card,
+        .skill-box {
+            background: var(--box);
+            border: 1px solid var(--line);
+            border-radius: .9rem;
+            padding: 1.2rem 1.4rem
+        }
+
+        .card {
+            box-shadow: var(--shadow)
+        }
+
+        .meta,
+        .when {
+            color: var(--soft);
+            font-size: .95rem;
+            margin: .15rem 0 .6rem
+        }
+
+        .chips {
             list-style: none;
             padding: 0;
             display: flex;
             flex-wrap: wrap;
-            gap: .4rem 0;
-            margin: .8rem 0
+            gap: .4rem;
+            margin: .8rem 0 0
         }
 
-        ol li {
-            display: flex;
-            align-items: center
-        }
-
-        ol span {
+        .chips span {
+            display: inline-block;
             border: 1.5px solid var(--blue);
-            background: var(--box);
-            border-radius: 4px;
-            padding: .1rem .6rem;
-            font-size: .95rem
+            background: var(--bg);
+            border-radius: 999px;
+            padding: .1rem .65rem;
+            font-size: .9rem
         }
 
-        ol li+li:before {
+        .timeline {
+            list-style: none;
+            padding: 0 0 0 1.2rem;
+            border-left: 2px solid var(--line)
+        }
+
+        .timeline li {
+            position: relative;
+            padding: 0 0 1.2rem 1rem
+        }
+
+        .timeline li::before {
             content: "";
-            width: 1.1rem;
-            height: 1.5px;
+            position: absolute;
+            left: -1.55rem;
+            top: .45rem;
+            width: .7rem;
+            height: .7rem;
+            border-radius: 50%;
             background: var(--blue)
         }
 
-        dt {
-            font-weight: 600;
-            margin-top: .8rem
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--line);
+            padding: 1.6rem 0 2.4rem;
+            color: var(--soft)
         }
 
-        dd {
-            margin: 0;
-            color: var(--soft)
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .6rem
         }
     </style>
 </head>
 
 <body>
-    <main>
-        <h1>Adem Boudriga</h1>
-        <p>Développeur full-stack, élève ingénieur en informatique à ESPRIM (promotion 2028). Je conçois des
-            applications web, de l’interface à la base de données.</p>
-        <p><a href="mailto:boudrigaadem889@gmail.com">boudrigaadem889@gmail.com</a><br><a
-                href="https://github.com/ademboudriga" target="_blank" rel="noopener">github.com/ademboudriga</a></p>
-
-        <h2>Projets et réalisations</h2>
-        <h3>Tunisia Haven, réservation d’hôtels</h3>
-        <p class="s">Stage full-stack chez Anypli, Monastir, juillet 2026</p>
-        <p>Recherche, réservation et paiement en ligne. API REST sécurisée par JWT, recherche multicritère avec
-            pagination par curseur, webhooks Stripe signés et traités de façon asynchrone et idempotente.</p>
-        <ol aria-label="Architecture">
-            <li><span>React</span></li>
-            <li><span>API Express</span></li>
-            <li><span>Prisma</span></li>
-            <li><span>MySQL</span></li>
-        </ol>
-        <ol aria-label="Parcours d’un paiement">
-            <li><span>Stripe</span></li>
-            <li><span>Webhook signé</span></li>
-            <li><span>BullMQ / Redis</span></li>
-            <li><span>Traitement idempotent</span></li>
-        </ol>
-        <p class="s">Recherche assurée par Elasticsearch.</p>
-
-        <h3>Gestion d’une pâtisserie</h3>
-        <p class="s">Développeur full-stack chez MOKA, septembre à décembre 2025</p>
-        <p>Application web pour gérer les produits, les stocks, les commandes et la facturation.</p>
-        <ol aria-label="Architecture">
-            <li><span>HTML, CSS, JavaScript</span></li>
-            <li><span>Node.js / Express</span></li>
-            <li><span>SQLite</span></li>
-        </ol>
-
-        <h3>Rendez-vous vétérinaires</h3>
-        <p class="s">Stage backend chez NeuralBey, janvier à mai 2025</p>
-        <p>Prise de rendez-vous, gestion des utilisateurs et des publications, messagerie en temps réel entre
-            vétérinaires et propriétaires d’animaux.</p>
-        <ol aria-label="Architecture">
-            <li><span>Node.js / Express</span></li>
-            <li><span>MongoDB</span></li>
-        </ol>
-
-        <h3>Site e-commerce</h3>
-        <p class="s">Stage frontend chez NeuralBey, janvier à février 2024</p>
-        <p>Interfaces responsives en React, intégration des API backend et collaboration avec Git et GitHub.</p>
-
-        <h3>Plateforme éducative</h3>
-        <p class="s">Stage en informatique chez NeuralBey, juin à août 2023</p>
-        <p>Plateforme interactive proposant des exercices de programmation dans plusieurs langages, avec corrections,
-            pour apprendre en autonomie.</p>
-
-        <h2>Compétences</h2>
-        <dl>
-            <dt>Langages</dt>
-            <dd>Python, JavaScript, TypeScript, PHP, Java, HTML, CSS</dd>
-            <dt>Frameworks</dt>
-            <dd>React, Angular, Node.js, Express, Symfony, Spring Boot, Prisma, TailwindCSS</dd>
-            <dt>Données et recherche</dt>
-            <dd>MySQL, MongoDB, Firebase, SQLite, Redis, Elasticsearch</dd>
-            <dt>Intelligence artificielle</dt>
-            <dd>Machine learning, deep learning, fine-tuning et benchmarking de modèles</dd>
-            <dt>Outils et méthodes</dt>
-            <dd>Docker, GitHub, Postman, Trello, Agile Scrum, Linux, Windows</dd>
-        </dl>
-
-        <h2>Formation et engagement</h2>
-        <p><strong>Cycle ingénieur en informatique</strong>, ESPRIM, en cours (promotion 2028)</p>
-        <p><strong>Licence en développement des systèmes informatiques</strong>, ISET du Kef, 2025</p>
-        <p>Vice-président RH du club Tunivision à l’ISET du Kef. Deux hackathons, dont une première place.</p>
-        <p class="s">Langues : arabe (langue maternelle), français (intermédiaire), anglais (notions de base).</p>
+    <nav class="nav" aria-label="Navigation principale">
+        <div class="wrap">
+            <a class="brand" href="#top">Adem Boudriga</a>
+            <ul>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="hero" id="top">
+        <div class="wrap hero-grid">
+            <div class="photo"><img src="assets/adem.jpg" alt="Portrait d’Adem Boudriga" width="375" height="500"></div>
+            <div class="hero-text">
+                <h1>Adem Boudriga</h1>
+                <p class="role">Développeur full-stack · Élève ingénieur en informatique</p>
+                <p>Élève ingénieur à ESPRIM (promotion 2028). Je conçois des applications web complètes, de l’interface
+                    utilisateur jusqu’à la base de données, en passant par les API et les paiements en ligne.</p>
+                <div class="actions"><a class="btn primary" href="mailto:boudrigaadem889@gmail.com">Me contacter</a><a
+                        class="btn" href="https://github.com/ademboudriga" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="wrap">
+        <section id="projets">
+            <h2>Projets et réalisations</h2>
+            <div class="cards">
+                <article class="card reveal">
+                    <h3>Sign Connect, communication pour les personnes sourdes</h3>
+                    <p>Application qui aide les personnes sourdes à communiquer grâce à la traduction instantanée du
+                        langage humain vers la langue des signes, et inversement.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>Python</span></li>
+                        <li><span>MediaPipe</span></li>
+                        <li><span>Intelligence artificielle</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Educlaire, apprentissage pour enfants dyslexiques et TDAH</h3>
+                    <p>Plateforme éducative conçue pour les enfants atteints de dyslexie ou de TDAH, avec des
+                        fonctionnalités d’intelligence artificielle.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>Symfony</span></li>
+                        <li><span>Flask</span></li>
+                        <li><span>Python</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Pregnancy Helper, accompagnement des femmes enceintes</h3>
+                    <p>Chatbot fine-tuné pour répondre aux questions des femmes enceintes, et gestion des rendez-vous
+                        chez les médecins.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>PHP</span></li>
+                        <li><span>HTML / CSS</span></li>
+                        <li><span>JavaScript</span></li>
+                        <li><span>Fine-tuning</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Tunisia Haven, réservation d’hôtels</h3>
+                    <p class="meta">Stage full-stack chez Anypli, Monastir · juillet 2026</p>
+                    <p>Recherche, réservation et paiement en ligne. API REST sécurisée par JWT, recherche multicritère
+                        avec pagination par curseur, webhooks Stripe signés et traités de façon asynchrone et
+                        idempotente.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>React</span></li>
+                        <li><span>Node.js / Express</span></li>
+                        <li><span>Prisma</span></li>
+                        <li><span>MySQL</span></li>
+                        <li><span>Stripe</span></li>
+                        <li><span>BullMQ / Redis</span></li>
+                        <li><span>Elasticsearch</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Gestion d’une pâtisserie</h3>
+                    <p class="meta">Développeur full-stack chez MOKA · septembre à décembre 2025</p>
+                    <p>Application web pour gérer les produits, les stocks, les commandes et la facturation.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>HTML / CSS / JavaScript</span></li>
+                        <li><span>Node.js / Express</span></li>
+                        <li><span>SQLite</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Rendez-vous vétérinaires</h3>
+                    <p class="meta">Stage backend chez NeuralBey · janvier à mai 2025</p>
+                    <p>Prise de rendez-vous, gestion des utilisateurs et des publications, messagerie en temps réel
+                        entre vétérinaires et propriétaires d’animaux.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>Node.js / Express</span></li>
+                        <li><span>MongoDB</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Site e-commerce</h3>
+                    <p class="meta">Stage frontend chez NeuralBey · janvier à février 2024</p>
+                    <p>Interfaces responsives et intégration des API backend, en équipe.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>React</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Plateforme éducative</h3>
+                    <p class="meta">Stage en informatique chez NeuralBey · juin à août 2023</p>
+                    <p>Plateforme interactive proposant des exercices de programmation dans plusieurs langages, avec
+                        corrections, pour apprendre en autonomie.</p>
+                    <ul class="chips" aria-label="Technologies">
+                        <li><span>MongoDB</span></li>
+                        <li><span>Express</span></li>
+                        <li><span>React</span></li>
+                        <li><span>Node.js</span></li>
+                        <li><span>Git / GitHub</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+        <section id="competences">
+            <h2>Compétences</h2>
+            <div class="skills">
+                <div class="skill-box reveal"><strong>Langages</strong>
+                    <p>Python, JavaScript, TypeScript, PHP, Java, HTML, CSS</p>
+                </div>
+                <div class="skill-box reveal"><strong>Frameworks</strong>
+                    <p>React, Angular, Node.js, Express, Symfony, Flask, Spring Boot, Prisma, TailwindCSS</p>
+                </div>
+                <div class="skill-box reveal"><strong>Données et recherche</strong>
+                    <p>MySQL, MongoDB, Firebase, SQLite, Redis, Elasticsearch</p>
+                </div>
+                <div class="skill-box reveal"><strong>Intelligence artificielle</strong>
+                    <p>Machine learning, deep learning, fine-tuning et benchmarking de modèles, MediaPipe</p>
+                </div>
+                <div class="skill-box reveal"><strong>Outils et méthodes</strong>
+                    <p>Docker, Git, GitHub, Postman, Trello, Agile Scrum, Linux, Windows</p>
+                </div>
+            </div>
+        </section>
+        <section id="formation">
+            <h2>Formation et engagement</h2>
+            <ul class="timeline">
+                <li><strong>Cycle ingénieur en informatique</strong>, ESPRIM<div class="when">En cours · promotion 2028
+                    </div>
+                </li>
+                <li><strong>Licence en développement des systèmes informatiques</strong>, ISET du Kef<div class="when">
+                        2025</div>
+                </li>
+                <li><strong>Vice-président RH, club Tunivision</strong>, ISET du Kef<div class="when">Gestion des
+                        ressources humaines et des recrutements</div>
+                </li>
+                <li><strong>Hackathons</strong>
+                    <div class="when">Deux participations, dont une première place</div>
+                </li>
+            </ul>
+            <p class="s">Langues : arabe (langue maternelle), français (intermédiaire), anglais (notions de base).</p>
+        </section>
     </main>
+    <footer id="contact">
+        <div class="wrap">
+            <span>© 2026 Adem Boudriga</span>
+            <span><a href="mailto:boudrigaadem889@gmail.com">boudrigaadem889@gmail.com</a> · <a
+                    href="https://github.com/ademboudriga" target="_blank"
+                    rel="noopener">github.com/ademboudriga</a></span>
+        </div>
+    </footer>
 </body>
 
 </html>
