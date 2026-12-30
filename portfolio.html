@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Adem Boudriga, développeur full-stack</title>
+    <meta name="claude:search"
+        content="Portfolio d’Adem Boudriga, développeur full-stack. Présente ses projets avec leur architecture, ses expériences, sa formation, ses compétences et ses contacts. Page simple en une colonne, claire ou sombre.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,750&family=Source+Sans+3:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --ink: #14213d;
+            --soft: #52607a;
+            --blue: #1d4ed8;
+            --line: #ccd5e4;
+            --box: #fff;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #101827;
+                --ink: #e8edf7;
+                --soft: #a5b1c8;
+                --blue: #8fb0ff;
+                --line: #2e3b55;
+                --box: #182338;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #101827;
+            --ink: #e8edf7;
+            --soft: #a5b1c8;
+            --blue: #8fb0ff;
+            --line: #2e3b55;
+            --box: #182338;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 1.08rem/1.6 "Source Sans 3", system-ui, sans-serif
+        }
+
+        main {
+            max-width: 46rem;
+            margin: auto;
+            padding: 3rem 1.25rem
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Bricolage Grotesque", system-ui, sans-serif;
+            line-height: 1.1;
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 10vw, 4.6rem);
+            font-weight: 750
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin: 3.5rem 0 1rem;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: .5rem
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-top: 2rem
+        }
+
+        p {
+            margin: .6rem 0
+        }
+
+        a {
+            color: var(--blue)
+        }
+
+        .s {
+            color: var(--soft)
+        }
+
+        ol {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem 0;
+            margin: .8rem 0
+        }
+
+        ol li {
+            display: flex;
+            align-items: center
+        }
+
+        ol span {
+            border: 1.5px solid var(--blue);
+            background: var(--box);
+            border-radius: 4px;
+            padding: .1rem .6rem;
+            font-size: .95rem
+        }
+
+        ol li+li:before {
+            content: "";
+            width: 1.1rem;
+            height: 1.5px;
+            background: var(--blue)
+        }
+
+        dt {
+            font-weight: 600;
+            margin-top: .8rem
+        }
+
+        dd {
+            margin: 0;
+            color: var(--soft)
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Adem Boudriga</h1>
+        <p>Développeur full-stack, élève ingénieur en informatique à ESPRIM (promotion 2028). Je conçois des
+            applications web, de l’interface à la base de données.</p>
+        <p><a href="mailto:boudrigaadem889@gmail.com">boudrigaadem889@gmail.com</a><br><a
+                href="https://github.com/ademboudriga" target="_blank" rel="noopener">github.com/ademboudriga</a></p>
+
+        <h2>Projets et réalisations</h2>
+        <h3>Tunisia Haven, réservation d’hôtels</h3>
+        <p class="s">Stage full-stack chez Anypli, Monastir, juillet 2026</p>
+        <p>Recherche, réservation et paiement en ligne. API REST sécurisée par JWT, recherche multicritère avec
+            pagination par curseur, webhooks Stripe signés et traités de façon asynchrone et idempotente.</p>
+        <ol aria-label="Architecture">
+            <li><span>React</span></li>
+            <li><span>API Express</span></li>
+            <li><span>Prisma</span></li>
+            <li><span>MySQL</span></li>
+        </ol>
+        <ol aria-label="Parcours d’un paiement">
+            <li><span>Stripe</span></li>
+            <li><span>Webhook signé</span></li>
+            <li><span>BullMQ / Redis</span></li>
+            <li><span>Traitement idempotent</span></li>
+        </ol>
+        <p class="s">Recherche assurée par Elasticsearch.</p>
+
+        <h3>Gestion d’une pâtisserie</h3>
+        <p class="s">Développeur full-stack chez MOKA, septembre à décembre 2025</p>
+        <p>Application web pour gérer les produits, les stocks, les commandes et la facturation.</p>
+        <ol aria-label="Architecture">
+            <li><span>HTML, CSS, JavaScript</span></li>
+            <li><span>Node.js / Express</span></li>
+            <li><span>SQLite</span></li>
+        </ol>
+
+        <h3>Rendez-vous vétérinaires</h3>
+        <p class="s">Stage backend chez NeuralBey, janvier à mai 2025</p>
+        <p>Prise de rendez-vous, gestion des utilisateurs et des publications, messagerie en temps réel entre
+            vétérinaires et propriétaires d’animaux.</p>
+        <ol aria-label="Architecture">
+            <li><span>Node.js / Express</span></li>
+            <li><span>MongoDB</span></li>
+        </ol>
+
+        <h3>Site e-commerce</h3>
+        <p class="s">Stage frontend chez NeuralBey, janvier à février 2024</p>
+        <p>Interfaces responsives en React, intégration des API backend et collaboration avec Git et GitHub.</p>
+
+        <h3>Plateforme éducative</h3>
+        <p class="s">Stage en informatique chez NeuralBey, juin à août 2023</p>
+        <p>Plateforme interactive proposant des exercices de programmation dans plusieurs langages, avec corrections,
+            pour apprendre en autonomie.</p>
+
+        <h2>Compétences</h2>
+        <dl>
+            <dt>Langages</dt>
+            <dd>Python, JavaScript, TypeScript, PHP, Java, HTML, CSS</dd>
+            <dt>Frameworks</dt>
+            <dd>React, Angular, Node.js, Express, Symfony, Spring Boot, Prisma, TailwindCSS</dd>
+            <dt>Données et recherche</dt>
+            <dd>MySQL, MongoDB, Firebase, SQLite, Redis, Elasticsearch</dd>
+            <dt>Intelligence artificielle</dt>
+            <dd>Machine learning, deep learning, fine-tuning et benchmarking de modèles</dd>
+            <dt>Outils et méthodes</dt>
+            <dd>Docker, GitHub, Postman, Trello, Agile Scrum, Linux, Windows</dd>
+        </dl>
+
+        <h2>Formation et engagement</h2>
+        <p><strong>Cycle ingénieur en informatique</strong>, ESPRIM, en cours (promotion 2028)</p>
+        <p><strong>Licence en développement des systèmes informatiques</strong>, ISET du Kef, 2025</p>
+        <p>Vice-président RH du club Tunivision à l’ISET du Kef. Deux hackathons, dont une première place.</p>
+        <p class="s">Langues : arabe (langue maternelle), français (intermédiaire), anglais (notions de base).</p>
+    </main>
+</body>
+
+</html>
